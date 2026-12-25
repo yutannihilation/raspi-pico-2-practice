@@ -126,10 +126,11 @@ async fn main(_spawner: Spawner) {
     let delay = Duration::from_millis(100);
     let mut i = 0u32;
     loop {
-        info!("i: {:032b}", i);
+        // Only the lower 8 bits are sent.
+        info!("i: {:08b}", i as u8);
         shift_register.send(i);
         Timer::after(delay).await;
 
-        i += 1;
+        i = i.wrapping_add(1);
     }
 }
