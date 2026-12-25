@@ -11,14 +11,16 @@ pub struct PwmData {
 
 impl PwmData {
     pub const fn new() -> Self {
-        let null_step = PwmStep {
-            length: 255,
-            data: 0,
-        };
+        let null_step = PwmStep { length: 0, data: 0 };
+
+        // All outputs are LOW for the whole period. This is the same as what
+        // `reflect()` generates when all the levels are 0.
+        let mut pwm_steps = [null_step; 9];
+        pwm_steps[8].length = 255;
 
         Self {
             pwm_levels: [0; 8],
-            pwm_steps: [null_step; 9],
+            pwm_steps,
         }
     }
 
