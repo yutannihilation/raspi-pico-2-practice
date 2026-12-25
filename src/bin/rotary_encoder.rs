@@ -30,7 +30,12 @@ pub static PICOTOOL_ENTRIES: [embassy_rp::binary_info::EntryAddr; 3] = [
     embassy_rp::binary_info::rp_program_build_attribute!(),
 ];
 
-static FREQENCY: AtomicU32 = AtomicU32::new(10); // 2^10 = 1024 ≒ 1s
+// The LED is toggled every 2^PERIOD_EXP milliseconds.
+static PERIOD_EXP: AtomicU32 = AtomicU32::new(10); // 2^10 = 1024 ≒ 1s
+
+// Without the upper limit, the exponent can get greater than 31, and 2^32
+// doesn't fit in u32.
+const PERIOD_EXP_MAX: u32 = 14; // 2^14 ≒ 16s
 
 bind_interrupts!(struct Irqs {
     PIO0_IRQ_0 => InterruptHandler<PIO0>;
@@ -39,10 +44,17 @@ bind_interrupts!(struct Irqs {
 #[embassy_executor::task]
 async fn encoder_task(mut encoder: PioEncoder<'static, PIO0, 0>) {
     loop {
-        match encoder.read().await {
-            Direction::Clockwise => FREQENCY.fetch_add(1, Ordering::Relaxed),
-            Direction::CounterClockwise => FREQENCY.fetch_sub(1, Ordering::Release),
+        let direction = encoder.read().await;
+
+        // Stop at the limits. Otherwise, the value would wrap around
+        // (e.g. 0 - 1 = 4294967295). Note that load() and store() are enough
+        // here because this task is the only writer.
+        let cur = PERIOD_EXP.load(Ordering::Relaxed);
+        let new = match direction {
+            Direction::Clockwise => (cur + 1).min(PERIOD_EXP_MAX),
+            Direction::CounterClockwise => cur.saturating_sub(1),
         };
+        PERIOD_EXP.store(new, Ordering::Relaxed);
     }
 }
 
@@ -62,10 +74,10 @@ async fn main(spawner: Spawner) {
     spawner.spawn(encoder_task(encoder0).unwrap());
 
     loop {
-        let freq = FREQENCY.load(Ordering::Relaxed);
-        info!("freq: {}", 2u32.pow(freq));
+        let period_ms = 1u64 << PERIOD_EXP.load(Ordering::Relaxed);
+        info!("period: {} ms", period_ms);
 
-        let delay = Duration::from_millis(2u32.pow(freq) as _);
+        let delay = Duration::from_millis(period_ms);
 
         info!("led on!");
         led.set_high();
