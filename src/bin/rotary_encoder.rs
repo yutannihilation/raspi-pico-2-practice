@@ -59,7 +59,7 @@ async fn main(spawner: Spawner) {
     let prg = PioEncoderProgram::new(&mut common);
     let encoder0 = PioEncoder::new(&mut common, sm0, p.PIN_4, p.PIN_5, &prg);
 
-    spawner.must_spawn(encoder_task(encoder0));
+    spawner.spawn(encoder_task(encoder0).unwrap());
 
     loop {
         let freq = FREQENCY.load(Ordering::Relaxed);

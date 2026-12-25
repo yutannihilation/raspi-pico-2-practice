@@ -149,7 +149,7 @@ async fn main(spawner: Spawner) {
         p.PIN_4, // ratch_pin
     );
 
-    spawner.must_spawn(shift_register_task(shift_register));
+    spawner.spawn(shift_register_task(shift_register).unwrap());
 
     let mut data = DATA.lock().await;
     data.pwm_levels = [0, 2, 5, 0, 0, 100, 0, 0];

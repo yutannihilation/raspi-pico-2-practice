@@ -7,15 +7,13 @@ edition = "2024"
 # cortex-m-rt is used in embassy-executor's macro
 cortex-m-rt = "0.7.5"
 
-# It seems crates.io version gives this error:  task arena is full
-# To avoid it, https://github.com/embassy-rs/embassy/pull/4020 is necessary
-embassy-executor = { version = "0.7.0", git = "https://github.com/embassy-rs/embassy", features = [
-    "arch-cortex-m",
+embassy-executor = { version = "0.10.0", features = [
+    "platform-cortex-m",
     "executor-thread",
     "executor-interrupt",
     "defmt",
 ] }
-embassy-rp = { version = "0.4.0", git = "https://github.com/embassy-rs/embassy", features = [
+embassy-rp = { version = "0.10.0", features = [
     "defmt",
     "unstable-pac",
     "time-driver",
@@ -23,13 +21,13 @@ embassy-rp = { version = "0.4.0", git = "https://github.com/embassy-rs/embassy",
     "rp235xa",
     "binary-info",
 ] }
-embassy-time = { version = "0.4.0", git = "https://github.com/embassy-rs/embassy", features = [
+embassy-time = { version = "0.5.2", features = [
     "defmt",
     "defmt-timestamp-uptime",
 ] }
+embassy-sync = "0.6.2"
 
 defmt = "1.0.1"
 defmt-rtt = "1.0.0"
 panic-probe = "1.0.0"
 fixed = "1.29.0"
-embassy-sync = "0.6.2"
