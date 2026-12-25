@@ -1,4 +1,4 @@
-// Control 74CH595 (shift register) via PIO
+// Control 74HC595 (shift register) via PIO
 //
 // ### Wires from RasPi Pico
 //
@@ -67,7 +67,7 @@ use rp2350_misc::pwm::PwmData;
 #[unsafe(link_section = ".bi_entries")]
 #[used]
 pub static PICOTOOL_ENTRIES: [embassy_rp::binary_info::EntryAddr; 3] = [
-    embassy_rp::binary_info::rp_program_name!(c"74CH595"),
+    embassy_rp::binary_info::rp_program_name!(c"74HC595"),
     embassy_rp::binary_info::rp_cargo_version!(),
     embassy_rp::binary_info::rp_program_build_attribute!(),
 ];
