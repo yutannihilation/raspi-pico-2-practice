@@ -5,10 +5,10 @@
 //         ┌─────v─────┐
 //       1 │           │ 16
 //       2 │           │ 15
-//       3 │           │ 14 Input  <------------ GPIO_2
+//       3 │           │ 14 Data (SER)  <-------------------------- GPIO_2
 //       4 │           │ 13
-//       5 │           │ 12 Clock for input  <-- GPIO_3
-//       6 │           │ 11 Clock for output  <- GPIO_4
+//       5 │           │ 12 Latch (RCLK; clock for output)  <------ GPIO_3
+//       6 │           │ 11 Shift clock (SRCLK; clock for input) <- GPIO_4
 //       7 │           │ 10
 //       8 │           │  9
 //         └───────────┘
@@ -25,17 +25,17 @@
 //     QH 7 │           │ 10
 //        8 │           │  9
 //          └───────────┘
-
+//
 // ### Other pins
 //
 //           ┌─────v─────┐
 //         1 │           │ 16 Vcc
 //         2 │           │ 15
 //         3 │           │ 14
-//         4 │           │ 13 Disable  <--- GND
+//         4 │           │ 13 Disable (OE)  <--- GND
 //         5 │           │ 12
 //         6 │           │ 11
-//         7 │           │ 10 Clear  <----- Vcc
+//         7 │           │ 10 Clear (SRCLR)  <-- Vcc
 //     GND 8 │           │  9 (chain to next)
 //           └───────────┘
 
@@ -78,23 +78,23 @@ impl<'d, T: Instance, const SM: usize> PioShiftRegister<'d, T, SM> {
     pub fn new(
         pio: &mut Common<'d, T>,
         mut sm: StateMachine<'d, T, SM>,
-        out_pin: Peri<'d, impl PioPin>,
-        click_pin: Peri<'d, impl PioPin>,
-        ratch_pin: Peri<'d, impl PioPin>,
+        data_pin: Peri<'d, impl PioPin>,
+        latch_pin: Peri<'d, impl PioPin>,
+        clock_pin: Peri<'d, impl PioPin>,
     ) -> Self {
-        let out_pin = pio.make_pio_pin(out_pin);
-        let clock_pin = pio.make_pio_pin(click_pin);
-        let ratch_pin = pio.make_pio_pin(ratch_pin);
+        let data_pin = pio.make_pio_pin(data_pin);
+        let latch_pin = pio.make_pio_pin(latch_pin);
+        let clock_pin = pio.make_pio_pin(clock_pin);
 
         sm.set_pin_dirs(
             embassy_rp::pio::Direction::Out,
-            &[&out_pin, &clock_pin, &ratch_pin],
+            &[&data_pin, &latch_pin, &clock_pin],
         );
 
         let prg = pio_file!("pio/shift_register.pio");
         let mut cfg = Config::default();
-        cfg.use_program(&pio.load_program(&prg.program), &[&clock_pin, &ratch_pin]);
-        cfg.set_out_pins(&[&out_pin]);
+        cfg.use_program(&pio.load_program(&prg.program), &[&latch_pin, &clock_pin]);
+        cfg.set_out_pins(&[&data_pin]);
         cfg.clock_divider = 10_000.to_fixed(); // TODO
 
         sm.set_config(&cfg);
@@ -118,9 +118,9 @@ async fn main(_spawner: Spawner) {
     let mut shift_register = PioShiftRegister::new(
         &mut common,
         sm0,
-        p.PIN_2, // out_pin
-        p.PIN_3, // click_pin
-        p.PIN_4, // ratch_pin
+        p.PIN_2, // data_pin
+        p.PIN_3, // latch_pin
+        p.PIN_4, // clock_pin
     );
 
     let delay = Duration::from_millis(100);
