@@ -15,6 +15,8 @@
 //
 // ### Output
 //
+// The lower 8 bits are sent LSB first, so bit 0 ends up in QH and bit 7 in QA.
+//
 //          ┌─────v─────┐
 //     QB 1 │           │ 16
 //     QC 2 │           │ 15 QA
@@ -101,6 +103,8 @@ impl<'d, T: Instance, const SM: usize> PioShiftRegister<'d, T, SM> {
 
         let prg = pio_file!("pio/shift_register.pio");
         let mut cfg = Config::default();
+        // The order matters; the first pin is the LSB of the side-set value
+        // (0b01 = latch, 0b10 = clock), and the pins must be consecutive.
         cfg.use_program(&pio.load_program(&prg.program), &[&latch_pin, &clock_pin]);
         cfg.set_out_pins(&[&data_pin]);
         cfg.clock_divider = 100.to_fixed(); // TODO
@@ -111,6 +115,11 @@ impl<'d, T: Instance, const SM: usize> PioShiftRegister<'d, T, SM> {
         Self { sm }
     }
 
+    /// Queue a byte (the lower 8 bits of `v`) to send.
+    ///
+    /// This just writes to the TX FIFO and returns immediately; shifting the
+    /// bits out is done by the PIO state machine. Note that, if the FIFO is
+    /// full (4 words), the data is silently discarded.
     pub fn send(&mut self, v: u32) {
         self.sm.tx().push(v);
     }
