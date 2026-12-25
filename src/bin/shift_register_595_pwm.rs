@@ -57,7 +57,7 @@ use embassy_rp::{
 };
 use embassy_time::{Duration, Timer};
 
-use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
+use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::mutex::Mutex;
 
 extern crate rp2350_misc;
@@ -72,7 +72,7 @@ pub static PICOTOOL_ENTRIES: [embassy_rp::binary_info::EntryAddr; 3] = [
     embassy_rp::binary_info::rp_program_build_attribute!(),
 ];
 
-static DATA: Mutex<ThreadModeRawMutex, PwmData> = Mutex::new(PwmData::new());
+static DATA: Mutex<CriticalSectionRawMutex, PwmData> = Mutex::new(PwmData::new());
 
 bind_interrupts!(struct Irqs {
     PIO0_IRQ_0 => InterruptHandler<PIO0>;
