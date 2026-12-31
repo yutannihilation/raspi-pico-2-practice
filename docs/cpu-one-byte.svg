@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 871 268" width="871" height="268" role="img" aria-labelledby="t d">
+<title id="t">CPU work needed to send one byte</title>
+<desc id="d">Bit-banging needs 26 timed pin writes from the CPU, which is tied up for the whole transfer. With PIO, the CPU does a single write to the TX FIFO and the state machine does the rest.</desc>
+<style>
+.bg{fill:#ffffff} .frame{fill:none;stroke:#d9d9d9}
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:12px;fill:#191919}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#666666} .b{font-weight:600} .h{font-size:13px;font-weight:600}
+.sm{font-size:11px} .on{fill:#ffffff}
+.grid{stroke:#e4e4e4;fill:none} .guide{stroke:#bdbdbd;fill:none;stroke-dasharray:3 3}
+.box{fill:#f3f3f3;stroke:#bdbdbd} .boxf{fill:#f3f3f3} .line{stroke:#bdbdbd;fill:none}
+.ink{stroke:#191919;fill:none} .inkf{fill:#191919} .ink2f{fill:#666666} .ink2{stroke:#666666;fill:none}
+.w1{stroke:#257de0;fill:none;stroke-width:2} .w2{stroke:#f47230;fill:none;stroke-width:2} .w3{stroke:#00b894;fill:none;stroke-width:2}
+.f1{fill:#257de0} .f2{fill:#f47230} .f3{fill:#00b894} .f1s{fill:#cce3fd}
+.off{fill:#ffffff;stroke:#bdbdbd} .seg0{fill:#e4e4e4}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919} .frame{fill:none;stroke:#3a3a3a}
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:12px;fill:#efefef}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#9c9c9c} .b{font-weight:600} .h{font-size:13px;font-weight:600}
+.sm{font-size:11px} .on{fill:#ffffff}
+.grid{stroke:#333333;fill:none} .guide{stroke:#555555;fill:none;stroke-dasharray:3 3}
+.box{fill:#262626;stroke:#555555} .boxf{fill:#262626} .line{stroke:#555555;fill:none}
+.ink{stroke:#efefef;fill:none} .inkf{fill:#efefef} .ink2f{fill:#9c9c9c} .ink2{stroke:#9c9c9c;fill:none}
+.w1{stroke:#338ced;fill:none;stroke-width:2} .w2{stroke:#e76624;fill:none;stroke-width:2} .w3{stroke:#00a888;fill:none;stroke-width:2}
+.f1{fill:#338ced} .f2{fill:#e76624} .f3{fill:#00a888} .f1s{fill:#0e3d7e}
+.off{fill:#191919;stroke:#555555} .seg0{fill:#333333}
+}</style>
+<rect class="bg" x="0.5" y="0.5" width="870" height="267" rx="8"/>
+<rect class="frame" x="0.5" y="0.5" width="870" height="267" rx="8"/>
+<text x="16" y="30" class="h">Bit-banging</text>
+<text x="16" y="46" class="s sm">the CPU toggles the pins</text>
+<text x="16" y="73" class="b">CPU</text>
+<rect class="f1s" x="152" y="56" width="703" height="26" rx="3"/>
+<rect class="f1" x="153" y="56" width="5" height="26"/>
+<rect class="f1" x="180.839" y="56" width="5" height="26"/>
+<rect class="f1" x="208.678" y="56" width="5" height="26"/>
+<rect class="f1" x="236.516" y="56" width="5" height="26"/>
+<rect class="f1" x="264.355" y="56" width="5" height="26"/>
+<rect class="f1" x="292.194" y="56" width="5" height="26"/>
+<rect class="f1" x="320.033" y="56" width="5" height="26"/>
+<rect class="f1" x="347.872" y="56" width="5" height="26"/>
+<rect class="f1" x="375.71" y="56" width="5" height="26"/>
+<rect class="f1" x="403.549" y="56" width="5" height="26"/>
+<rect class="f1" x="431.388" y="56" width="5" height="26"/>
+<rect class="f1" x="459.227" y="56" width="5" height="26"/>
+<rect class="f1" x="487.066" y="56" width="5" height="26"/>
+<rect class="f1" x="514.904" y="56" width="5" height="26"/>
+<rect class="f1" x="542.743" y="56" width="5" height="26"/>
+<rect class="f1" x="570.582" y="56" width="5" height="26"/>
+<rect class="f1" x="598.421" y="56" width="5" height="26"/>
+<rect class="f1" x="626.26" y="56" width="5" height="26"/>
+<rect class="f1" x="654.098" y="56" width="5" height="26"/>
+<rect class="f1" x="681.937" y="56" width="5" height="26"/>
+<rect class="f1" x="709.776" y="56" width="5" height="26"/>
+<rect class="f1" x="737.615" y="56" width="5" height="26"/>
+<rect class="f1" x="765.454" y="56" width="5" height="26"/>
+<rect class="f1" x="793.292" y="56" width="5" height="26"/>
+<rect class="f1" x="821.131" y="56" width="5" height="26"/>
+<rect class="f1" x="848.97" y="56" width="5" height="26"/>
+<text x="152" y="99" class="s sm">26 timed pin writes: 8 × (data, clock ↑, clock ↓) + latch ↑, latch ↓. The CPU waits (or takes a timer interrupt) between them.</text>
+<line class="grid" x1="16" y1="114" x2="855" y2="114"/>
+<text x="16" y="136" class="h">With PIO</text>
+<text x="16" y="152" class="s sm">this repository</text>
+<text x="16" y="179" class="b">CPU</text>
+<rect class="off" x="152" y="162" width="703" height="26" rx="3"/>
+<rect class="f1" x="153" y="162" width="5" height="26"/>
+<text x="166" y="179" class="sm">1 write to the TX FIFO</text>
+<text x="845" y="179" class="sm s" text-anchor="end">free: runs other tasks, or sleeps</text>
+<text x="16" y="217" class="b">PIO state machine</text>
+<rect class="box" x="153.5" y="200" width="34" height="26" rx="3"/>
+<text x="170.5" y="217" class="m sm" text-anchor="middle">pull</text>
+<rect class="box" x="190.5" y="200" width="34" height="26" rx="3"/>
+<text x="207.5" y="217" class="m sm" text-anchor="middle">set</text>
+<rect class="box" x="227.5" y="200" width="34" height="26" rx="3"/>
+<text x="244.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="264.5" y="200" width="34" height="26" rx="3"/>
+<text x="281.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="301.5" y="200" width="34" height="26" rx="3"/>
+<text x="318.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="338.5" y="200" width="34" height="26" rx="3"/>
+<text x="355.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="375.5" y="200" width="34" height="26" rx="3"/>
+<text x="392.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="412.5" y="200" width="34" height="26" rx="3"/>
+<text x="429.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="449.5" y="200" width="34" height="26" rx="3"/>
+<text x="466.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="486.5" y="200" width="34" height="26" rx="3"/>
+<text x="503.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="523.5" y="200" width="34" height="26" rx="3"/>
+<text x="540.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="560.5" y="200" width="34" height="26" rx="3"/>
+<text x="577.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="597.5" y="200" width="34" height="26" rx="3"/>
+<text x="614.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="634.5" y="200" width="34" height="26" rx="3"/>
+<text x="651.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="671.5" y="200" width="34" height="26" rx="3"/>
+<text x="688.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="708.5" y="200" width="34" height="26" rx="3"/>
+<text x="725.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="745.5" y="200" width="34" height="26" rx="3"/>
+<text x="762.5" y="217" class="m sm" text-anchor="middle">out</text>
+<rect class="box" x="782.5" y="200" width="34" height="26" rx="3"/>
+<text x="799.5" y="217" class="m sm" text-anchor="middle">jmp</text>
+<rect class="box" x="819.5" y="200" width="34" height="26" rx="3"/>
+<text x="836.5" y="217" class="m sm" text-anchor="middle">nop</text>
+<text x="152" y="243" class="s sm">19 PIO clock cycles make the same 26 pin changes, with cycle-exact timing.</text>
+</svg>

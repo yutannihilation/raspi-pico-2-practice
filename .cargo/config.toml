@@ -9,7 +9,9 @@
 [build]
 target = "thumbv8m.main-none-eabihf"
 
-[target.thumbv8m.main-none-eabihf]
+# The target name contains a dot, so the key must be quoted. Otherwise TOML reads
+# it as the nested table `target.thumbv8m."main-none-eabihf"`.
+[target."thumbv8m.main-none-eabihf"]
 
 rustflags = [
     # Turns off page alignment of sections (which saves flash space)

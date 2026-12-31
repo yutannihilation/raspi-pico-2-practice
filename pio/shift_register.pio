@@ -1,18 +1,26 @@
 ; based on the implementation on https://jhalfmoon.com/dbc/2021/12/14/pico%e4%b8%89%e6%98%a72-pico-c-c-sdk%e3%81%a774hc595%e6%8e%a5%e7%b6%9a%e3%80%81pio%e5%88%b6%e5%be%a1%e7%b7%a8%e5%8d%98%e5%93%81/
 
-; ## Side pins  
-; * pin 0b01 -> ratch pin; if this becomes from LOW to HIGH, the state of the
-;               shift register is reflected to the storage.
-; * pin 0b10 -> clock pin; if this becomes from LOW to HIGH, the state of the
-;               pin (the destination of the OUT operation) is put into the
-;               shift register IC.
+; Send the lower 8 bits of a word in the TX FIFO to a 74HC595, LSB first.
+;
+; ## OUT pin
+; * data pin (SER); the bit to be shifted in next.
+;
+; ## Side-set pins (the first pin is the LSB)
+; * pin 0b01 -> latch pin (RCLK); if this becomes from LOW to HIGH, the state
+;               of the shift register is reflected to the storage (= the
+;               output pins of the IC).
+; * pin 0b10 -> clock pin (SRCLK); if this becomes from LOW to HIGH, the state
+;               of the data pin (the destination of the OUT operation) is put
+;               into the shift register of the IC.
+;
+; One word takes 19 PIO clock cycles (pull + set + (out + jmp) * 8 + nop).
 
 .program shift_register
 .side_set 2
 
-    pull  block     side 0b00
-    set   x, 7      side 0b00
+    pull  block     side 0b00  ; wait for the next word; this also sets the latch pin back to LOW
+    set   x, 7      side 0b00  ; 8 bits to send
 loop:
-    out   pins, 1   side 0b00
-    jmp   x-- loop  side 0b10  ; set clock pin to HIGH to tick down
-    nop             side 0b01  ; set ratch pin to HIGH to update the output of the IC
+    out   pins, 1   side 0b00  ; put the next bit on the data pin, and set the clock pin back to LOW
+    jmp   x-- loop  side 0b10  ; set clock pin to HIGH to shift the bit in
+    nop             side 0b01  ; set latch pin to HIGH to update the output of the IC

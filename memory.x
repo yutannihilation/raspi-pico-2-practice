@@ -36,8 +36,14 @@ SECTIONS {
 
 } INSERT AFTER .vector_table;
 
-/* move .text to start /after/ the boot info */
-_stext = ADDR(.start_block) + SIZEOF(.start_block);
+/* move .text to start /after/ the boot info
+ *
+ * .text can require more than 4-byte alignment (e.g. `.p2align` in inline
+ * assembly). As the start address is set explicitly here, the linker doesn't
+ * align it automatically, so it must be done by hand (cortex-m-rt >= 0.7.6
+ * does the same for its default `_stext`).
+ */
+_stext = ALIGN(ADDR(.start_block) + SIZEOF(.start_block), ALIGNOF(.text));
 
 SECTIONS {
     /* ### Picotool 'Binary Info' Entries

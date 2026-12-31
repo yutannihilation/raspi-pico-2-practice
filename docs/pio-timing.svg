@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 580" width="894" height="580" role="img" aria-labelledby="t d">
+<title id="t">Timing of the PIO program</title>
+<desc id="d">One byte, 0b10110110, is shifted out LSB first in 19 PIO clock cycles: pull, set, eight pairs of out and jmp, then nop. Each jmp raises the shift clock and the 74HC595 takes in one bit; the final nop raises the latch and the eight bits appear on the outputs QA to QH.</desc>
+<style>
+.bg{fill:#ffffff} .frame{fill:none;stroke:#d9d9d9}
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:12px;fill:#191919}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#666666} .b{font-weight:600} .h{font-size:13px;font-weight:600}
+.sm{font-size:11px} .on{fill:#ffffff}
+.grid{stroke:#e4e4e4;fill:none} .guide{stroke:#bdbdbd;fill:none;stroke-dasharray:3 3}
+.box{fill:#f3f3f3;stroke:#bdbdbd} .boxf{fill:#f3f3f3} .line{stroke:#bdbdbd;fill:none}
+.ink{stroke:#191919;fill:none} .inkf{fill:#191919} .ink2f{fill:#666666} .ink2{stroke:#666666;fill:none}
+.w1{stroke:#257de0;fill:none;stroke-width:2} .w2{stroke:#f47230;fill:none;stroke-width:2} .w3{stroke:#00b894;fill:none;stroke-width:2}
+.f1{fill:#257de0} .f2{fill:#f47230} .f3{fill:#00b894} .f1s{fill:#cce3fd}
+.off{fill:#ffffff;stroke:#bdbdbd} .seg0{fill:#e4e4e4}
+@media (prefers-color-scheme: dark){
+.bg{fill:#191919} .frame{fill:none;stroke:#3a3a3a}
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:12px;fill:#efefef}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace} .s{fill:#9c9c9c} .b{font-weight:600} .h{font-size:13px;font-weight:600}
+.sm{font-size:11px} .on{fill:#ffffff}
+.grid{stroke:#333333;fill:none} .guide{stroke:#555555;fill:none;stroke-dasharray:3 3}
+.box{fill:#262626;stroke:#555555} .boxf{fill:#262626} .line{stroke:#555555;fill:none}
+.ink{stroke:#efefef;fill:none} .inkf{fill:#efefef} .ink2f{fill:#9c9c9c} .ink2{stroke:#9c9c9c;fill:none}
+.w1{stroke:#338ced;fill:none;stroke-width:2} .w2{stroke:#e76624;fill:none;stroke-width:2} .w3{stroke:#00a888;fill:none;stroke-width:2}
+.f1{fill:#338ced} .f2{fill:#e76624} .f3{fill:#00a888} .f1s{fill:#0e3d7e}
+.off{fill:#191919;stroke:#555555} .seg0{fill:#333333}
+}</style>
+<rect class="bg" x="0.5" y="0.5" width="893" height="579" rx="8"/>
+<rect class="frame" x="0.5" y="0.5" width="893" height="579" rx="8"/>
+<text x="16" y="26" class="h">One byte = 19 PIO clock cycles</text>
+<text x="878" y="26" class="m s sm" text-anchor="end">example: push(0b1011_0110), sent LSB first</text>
+<text x="16" y="70" class="b">PIO instruction</text>
+<text x="16" y="85" class="s sm">1 box = 1 clock cycle</text>
+<text x="168.5" y="50" class="s sm" text-anchor="middle">0</text>
+<rect class="box" x="153.5" y="58" width="30" height="24" rx="3"/>
+<text x="168.5" y="74" class="m sm" text-anchor="middle">pull</text>
+<text x="201.5" y="50" class="s sm" text-anchor="middle">1</text>
+<rect class="box" x="186.5" y="58" width="30" height="24" rx="3"/>
+<text x="201.5" y="74" class="m sm" text-anchor="middle">set</text>
+<text x="234.5" y="50" class="s sm" text-anchor="middle">2</text>
+<rect class="box" x="219.5" y="58" width="30" height="24" rx="3"/>
+<text x="234.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="267.5" y="50" class="s sm" text-anchor="middle">3</text>
+<rect class="box" x="252.5" y="58" width="30" height="24" rx="3"/>
+<text x="267.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="300.5" y="50" class="s sm" text-anchor="middle">4</text>
+<rect class="box" x="285.5" y="58" width="30" height="24" rx="3"/>
+<text x="300.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="333.5" y="50" class="s sm" text-anchor="middle">5</text>
+<rect class="box" x="318.5" y="58" width="30" height="24" rx="3"/>
+<text x="333.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="366.5" y="50" class="s sm" text-anchor="middle">6</text>
+<rect class="box" x="351.5" y="58" width="30" height="24" rx="3"/>
+<text x="366.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="399.5" y="50" class="s sm" text-anchor="middle">7</text>
+<rect class="box" x="384.5" y="58" width="30" height="24" rx="3"/>
+<text x="399.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="432.5" y="50" class="s sm" text-anchor="middle">8</text>
+<rect class="box" x="417.5" y="58" width="30" height="24" rx="3"/>
+<text x="432.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="465.5" y="50" class="s sm" text-anchor="middle">9</text>
+<rect class="box" x="450.5" y="58" width="30" height="24" rx="3"/>
+<text x="465.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="498.5" y="50" class="s sm" text-anchor="middle">10</text>
+<rect class="box" x="483.5" y="58" width="30" height="24" rx="3"/>
+<text x="498.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="531.5" y="50" class="s sm" text-anchor="middle">11</text>
+<rect class="box" x="516.5" y="58" width="30" height="24" rx="3"/>
+<text x="531.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="564.5" y="50" class="s sm" text-anchor="middle">12</text>
+<rect class="box" x="549.5" y="58" width="30" height="24" rx="3"/>
+<text x="564.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="597.5" y="50" class="s sm" text-anchor="middle">13</text>
+<rect class="box" x="582.5" y="58" width="30" height="24" rx="3"/>
+<text x="597.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="630.5" y="50" class="s sm" text-anchor="middle">14</text>
+<rect class="box" x="615.5" y="58" width="30" height="24" rx="3"/>
+<text x="630.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="663.5" y="50" class="s sm" text-anchor="middle">15</text>
+<rect class="box" x="648.5" y="58" width="30" height="24" rx="3"/>
+<text x="663.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="696.5" y="50" class="s sm" text-anchor="middle">16</text>
+<rect class="box" x="681.5" y="58" width="30" height="24" rx="3"/>
+<text x="696.5" y="74" class="m sm" text-anchor="middle">out</text>
+<text x="729.5" y="50" class="s sm" text-anchor="middle">17</text>
+<rect class="box" x="714.5" y="58" width="30" height="24" rx="3"/>
+<text x="729.5" y="74" class="m sm" text-anchor="middle">jmp</text>
+<text x="762.5" y="50" class="s sm" text-anchor="middle">18</text>
+<rect class="box" x="747.5" y="58" width="30" height="24" rx="3"/>
+<text x="762.5" y="74" class="m sm" text-anchor="middle">nop</text>
+<text x="795.5" y="50" class="s sm" text-anchor="middle">19</text>
+<rect class="box" x="780.5" y="58" width="30" height="24" rx="3" stroke-dasharray="3 2"/>
+<text x="795.5" y="74" class="m sm s" text-anchor="middle">pull</text>
+<text x="828.5" y="50" class="s sm" text-anchor="middle">20</text>
+<rect class="box" x="813.5" y="58" width="30" height="24" rx="3" stroke-dasharray="3 2"/>
+<text x="828.5" y="74" class="m sm s" text-anchor="middle">pull</text>
+<text x="861.5" y="50" class="s sm" text-anchor="middle">21</text>
+<rect class="box" x="846.5" y="58" width="30" height="24" rx="3" stroke-dasharray="3 2"/>
+<text x="861.5" y="74" class="m sm s" text-anchor="middle">pull</text>
+<text x="828.5" y="98" class="s sm" text-anchor="middle">waits for the next word</text>
+<path class="ink2" d="M220,88 v5 H744 v-5"/>
+<text x="482" y="107" class="s sm" text-anchor="middle">loop: 8 × (out + jmp)</text>
+<line class="w1" x1="16" y1="151" x2="32" y2="151"/>
+<text x="38" y="155" class="b">SER  (data)</text>
+<text x="38" y="170" class="m s sm">GPIO2, out pins</text>
+<line class="grid" x1="152" y1="168" x2="878" y2="168"/>
+<path class="w1" d="M152,168 H185 H218 H251 H284 V142 H317 H350 H383 H416 V168 H449 H482 V142 H515 H548 H581 H614 V168 H647 H680 V142 H713 H746 H779 H812 H845 H878" stroke-linejoin="round"/>
+<line class="w2" x1="16" y1="213" x2="32" y2="213"/>
+<text x="38" y="217" class="b">SRCLK  (shift clock)</text>
+<text x="38" y="232" class="m s sm">GPIO4, side 0b10</text>
+<line class="grid" x1="152" y1="230" x2="878" y2="230"/>
+<path class="w2" d="M152,230 H185 H218 H251 V204 H284 V230 H317 V204 H350 V230 H383 V204 H416 V230 H449 V204 H482 V230 H515 V204 H548 V230 H581 V204 H614 V230 H647 V204 H680 V230 H713 V204 H746 V230 H779 H812 H845 H878" stroke-linejoin="round"/>
+<line class="w3" x1="16" y1="275" x2="32" y2="275"/>
+<text x="38" y="279" class="b">RCLK  (latch)</text>
+<text x="38" y="294" class="m s sm">GPIO3, side 0b01</text>
+<line class="grid" x1="152" y1="292" x2="878" y2="292"/>
+<path class="w3" d="M152,292 H185 H218 H251 H284 H317 H350 H383 H416 H449 H482 H515 H548 H581 H614 H647 H680 H713 H746 V266 H779 V292 H812 H845 H878" stroke-linejoin="round"/>
+<text x="251" y="134" class="m sm" text-anchor="middle">b0=0</text>
+<text x="317" y="134" class="m sm" text-anchor="middle">b1=1</text>
+<text x="383" y="134" class="m sm" text-anchor="middle">b2=1</text>
+<text x="449" y="134" class="m sm" text-anchor="middle">b3=0</text>
+<text x="515" y="134" class="m sm" text-anchor="middle">b4=1</text>
+<text x="581" y="134" class="m sm" text-anchor="middle">b5=1</text>
+<text x="647" y="134" class="m sm" text-anchor="middle">b6=0</text>
+<text x="713" y="134" class="m sm" text-anchor="middle">b7=1</text>
+<text x="16" y="348" class="h">Inside the 74HC595</text>
+<text x="16" y="382" class="b">Shift register</text>
+<text x="16" y="398" class="s sm">after each rising</text>
+<text x="16" y="412" class="s sm">edge of SRCLK:</text>
+<text x="16" y="426" class="s sm">the new bit enters</text>
+<text x="16" y="440" class="s sm">at QA, the others</text>
+<text x="16" y="454" class="s sm">move down by one</text>
+<text x="243" y="389" class="m sm s" text-anchor="end">QA</text>
+<text x="243" y="410" class="m sm s" text-anchor="end">QB</text>
+<text x="243" y="431" class="m sm s" text-anchor="end">QC</text>
+<text x="243" y="452" class="m sm s" text-anchor="end">QD</text>
+<text x="243" y="473" class="m sm s" text-anchor="end">QE</text>
+<text x="243" y="494" class="m sm s" text-anchor="end">QF</text>
+<text x="243" y="515" class="m sm s" text-anchor="end">QG</text>
+<text x="243" y="536" class="m sm s" text-anchor="end">QH</text>
+<polygon class="f2" points="251,211 246,220 256,220"/>
+<line class="guide" x1="251" y1="233" x2="251" y2="370"/>
+<rect class="off" x="252" y="375.5" width="58" height="18" rx="3"/>
+<text x="281" y="389" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="252" y="396.5" width="58" height="18" rx="3"/>
+<text x="281" y="410" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="417.5" width="58" height="18" rx="3"/>
+<text x="281" y="431" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="438.5" width="58" height="18" rx="3"/>
+<text x="281" y="452" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="459.5" width="58" height="18" rx="3"/>
+<text x="281" y="473" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="480.5" width="58" height="18" rx="3"/>
+<text x="281" y="494" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="501.5" width="58" height="18" rx="3"/>
+<text x="281" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="252" y="522.5" width="58" height="18" rx="3"/>
+<text x="281" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="317,211 312,220 322,220"/>
+<line class="guide" x1="317" y1="233" x2="317" y2="370"/>
+<rect class="f1" x="318" y="375.5" width="58" height="18" rx="3"/>
+<text x="347" y="389" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="318" y="396.5" width="58" height="18" rx="3"/>
+<text x="347" y="410" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="318" y="417.5" width="58" height="18" rx="3"/>
+<text x="347" y="431" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="318" y="438.5" width="58" height="18" rx="3"/>
+<text x="347" y="452" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="318" y="459.5" width="58" height="18" rx="3"/>
+<text x="347" y="473" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="318" y="480.5" width="58" height="18" rx="3"/>
+<text x="347" y="494" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="318" y="501.5" width="58" height="18" rx="3"/>
+<text x="347" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="318" y="522.5" width="58" height="18" rx="3"/>
+<text x="347" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="383,211 378,220 388,220"/>
+<line class="guide" x1="383" y1="233" x2="383" y2="370"/>
+<rect class="f1" x="384" y="375.5" width="58" height="18" rx="3"/>
+<text x="413" y="389" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="384" y="396.5" width="58" height="18" rx="3"/>
+<text x="413" y="410" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="384" y="417.5" width="58" height="18" rx="3"/>
+<text x="413" y="431" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="384" y="438.5" width="58" height="18" rx="3"/>
+<text x="413" y="452" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="384" y="459.5" width="58" height="18" rx="3"/>
+<text x="413" y="473" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="384" y="480.5" width="58" height="18" rx="3"/>
+<text x="413" y="494" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="384" y="501.5" width="58" height="18" rx="3"/>
+<text x="413" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="384" y="522.5" width="58" height="18" rx="3"/>
+<text x="413" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="449,211 444,220 454,220"/>
+<line class="guide" x1="449" y1="233" x2="449" y2="370"/>
+<rect class="off" x="450" y="375.5" width="58" height="18" rx="3"/>
+<text x="479" y="389" class="m sm" text-anchor="middle">b3=0</text>
+<rect class="f1" x="450" y="396.5" width="58" height="18" rx="3"/>
+<text x="479" y="410" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="450" y="417.5" width="58" height="18" rx="3"/>
+<text x="479" y="431" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="450" y="438.5" width="58" height="18" rx="3"/>
+<text x="479" y="452" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="450" y="459.5" width="58" height="18" rx="3"/>
+<text x="479" y="473" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="450" y="480.5" width="58" height="18" rx="3"/>
+<text x="479" y="494" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="450" y="501.5" width="58" height="18" rx="3"/>
+<text x="479" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="450" y="522.5" width="58" height="18" rx="3"/>
+<text x="479" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="515,211 510,220 520,220"/>
+<line class="guide" x1="515" y1="233" x2="515" y2="370"/>
+<rect class="f1" x="516" y="375.5" width="58" height="18" rx="3"/>
+<text x="545" y="389" class="m sm on" text-anchor="middle">b4=1</text>
+<rect class="off" x="516" y="396.5" width="58" height="18" rx="3"/>
+<text x="545" y="410" class="m sm" text-anchor="middle">b3=0</text>
+<rect class="f1" x="516" y="417.5" width="58" height="18" rx="3"/>
+<text x="545" y="431" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="516" y="438.5" width="58" height="18" rx="3"/>
+<text x="545" y="452" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="516" y="459.5" width="58" height="18" rx="3"/>
+<text x="545" y="473" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="516" y="480.5" width="58" height="18" rx="3"/>
+<text x="545" y="494" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="516" y="501.5" width="58" height="18" rx="3"/>
+<text x="545" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="516" y="522.5" width="58" height="18" rx="3"/>
+<text x="545" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="581,211 576,220 586,220"/>
+<line class="guide" x1="581" y1="233" x2="581" y2="370"/>
+<rect class="f1" x="582" y="375.5" width="58" height="18" rx="3"/>
+<text x="611" y="389" class="m sm on" text-anchor="middle">b5=1</text>
+<rect class="f1" x="582" y="396.5" width="58" height="18" rx="3"/>
+<text x="611" y="410" class="m sm on" text-anchor="middle">b4=1</text>
+<rect class="off" x="582" y="417.5" width="58" height="18" rx="3"/>
+<text x="611" y="431" class="m sm" text-anchor="middle">b3=0</text>
+<rect class="f1" x="582" y="438.5" width="58" height="18" rx="3"/>
+<text x="611" y="452" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="582" y="459.5" width="58" height="18" rx="3"/>
+<text x="611" y="473" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="582" y="480.5" width="58" height="18" rx="3"/>
+<text x="611" y="494" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="582" y="501.5" width="58" height="18" rx="3"/>
+<text x="611" y="515" class="sm s" text-anchor="middle">old</text>
+<rect class="boxf" x="582" y="522.5" width="58" height="18" rx="3"/>
+<text x="611" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="647,211 642,220 652,220"/>
+<line class="guide" x1="647" y1="233" x2="647" y2="370"/>
+<rect class="off" x="648" y="375.5" width="58" height="18" rx="3"/>
+<text x="677" y="389" class="m sm" text-anchor="middle">b6=0</text>
+<rect class="f1" x="648" y="396.5" width="58" height="18" rx="3"/>
+<text x="677" y="410" class="m sm on" text-anchor="middle">b5=1</text>
+<rect class="f1" x="648" y="417.5" width="58" height="18" rx="3"/>
+<text x="677" y="431" class="m sm on" text-anchor="middle">b4=1</text>
+<rect class="off" x="648" y="438.5" width="58" height="18" rx="3"/>
+<text x="677" y="452" class="m sm" text-anchor="middle">b3=0</text>
+<rect class="f1" x="648" y="459.5" width="58" height="18" rx="3"/>
+<text x="677" y="473" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="648" y="480.5" width="58" height="18" rx="3"/>
+<text x="677" y="494" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="648" y="501.5" width="58" height="18" rx="3"/>
+<text x="677" y="515" class="m sm" text-anchor="middle">b0=0</text>
+<rect class="boxf" x="648" y="522.5" width="58" height="18" rx="3"/>
+<text x="677" y="536" class="sm s" text-anchor="middle">old</text>
+<polygon class="f2" points="713,211 708,220 718,220"/>
+<line class="guide" x1="713" y1="233" x2="713" y2="370"/>
+<rect class="f1" x="714" y="375.5" width="58" height="18" rx="3"/>
+<text x="743" y="389" class="m sm on" text-anchor="middle">b7=1</text>
+<rect class="off" x="714" y="396.5" width="58" height="18" rx="3"/>
+<text x="743" y="410" class="m sm" text-anchor="middle">b6=0</text>
+<rect class="f1" x="714" y="417.5" width="58" height="18" rx="3"/>
+<text x="743" y="431" class="m sm on" text-anchor="middle">b5=1</text>
+<rect class="f1" x="714" y="438.5" width="58" height="18" rx="3"/>
+<text x="743" y="452" class="m sm on" text-anchor="middle">b4=1</text>
+<rect class="off" x="714" y="459.5" width="58" height="18" rx="3"/>
+<text x="743" y="473" class="m sm" text-anchor="middle">b3=0</text>
+<rect class="f1" x="714" y="480.5" width="58" height="18" rx="3"/>
+<text x="743" y="494" class="m sm on" text-anchor="middle">b2=1</text>
+<rect class="f1" x="714" y="501.5" width="58" height="18" rx="3"/>
+<text x="743" y="515" class="m sm on" text-anchor="middle">b1=1</text>
+<rect class="off" x="714" y="522.5" width="58" height="18" rx="3"/>
+<text x="743" y="536" class="m sm" text-anchor="middle">b0=0</text>
+<polygon class="f3" points="746,273 741,282 751,282"/>
+<path class="guide" d="M746,295 V344 H842.0 V356"/>
+<text x="842" y="368" class="b" text-anchor="middle">Outputs</text>
+<line class="ink2" x1="775" y1="384.5" x2="802" y2="384.5"/>
+<polygon class="ink2f" points="810,384.5 802,388 802,381"/>
+<rect class="f1" x="813" y="375.5" width="58" height="18" rx="3"/>
+<text x="842" y="389" class="m sm on" text-anchor="middle">QA=1</text>
+<line class="ink2" x1="775" y1="405.5" x2="802" y2="405.5"/>
+<polygon class="ink2f" points="810,405.5 802,409 802,402"/>
+<rect class="off" x="813" y="396.5" width="58" height="18" rx="3"/>
+<text x="842" y="410" class="m sm" text-anchor="middle">QB=0</text>
+<line class="ink2" x1="775" y1="426.5" x2="802" y2="426.5"/>
+<polygon class="ink2f" points="810,426.5 802,430 802,423"/>
+<rect class="f1" x="813" y="417.5" width="58" height="18" rx="3"/>
+<text x="842" y="431" class="m sm on" text-anchor="middle">QC=1</text>
+<line class="ink2" x1="775" y1="447.5" x2="802" y2="447.5"/>
+<polygon class="ink2f" points="810,447.5 802,451 802,444"/>
+<rect class="f1" x="813" y="438.5" width="58" height="18" rx="3"/>
+<text x="842" y="452" class="m sm on" text-anchor="middle">QD=1</text>
+<line class="ink2" x1="775" y1="468.5" x2="802" y2="468.5"/>
+<polygon class="ink2f" points="810,468.5 802,472 802,465"/>
+<rect class="off" x="813" y="459.5" width="58" height="18" rx="3"/>
+<text x="842" y="473" class="m sm" text-anchor="middle">QE=0</text>
+<line class="ink2" x1="775" y1="489.5" x2="802" y2="489.5"/>
+<polygon class="ink2f" points="810,489.5 802,493 802,486"/>
+<rect class="f1" x="813" y="480.5" width="58" height="18" rx="3"/>
+<text x="842" y="494" class="m sm on" text-anchor="middle">QF=1</text>
+<line class="ink2" x1="775" y1="510.5" x2="802" y2="510.5"/>
+<polygon class="ink2f" points="810,510.5 802,514 802,507"/>
+<rect class="f1" x="813" y="501.5" width="58" height="18" rx="3"/>
+<text x="842" y="515" class="m sm on" text-anchor="middle">QG=1</text>
+<line class="ink2" x1="775" y1="531.5" x2="802" y2="531.5"/>
+<polygon class="ink2f" points="810,531.5 802,535 802,528"/>
+<rect class="off" x="813" y="522.5" width="58" height="18" rx="3"/>
+<text x="842" y="536" class="m sm" text-anchor="middle">QH=0</text>
+<text x="871" y="564" class="s sm" text-anchor="end">On the rising edge of RCLK, all 8 bits are copied to the output pins at once.</text>
+</svg>
